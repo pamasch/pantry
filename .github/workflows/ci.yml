@@ -14,7 +14,10 @@ jobs:
       mariadb:
         image: mariadb:10.11
         env:
-          MARIADB_DATABASE: pantry
+          # The tests use "pantry" + Doctrine's "_test" suffix. Creating that
+          # database here gives the pantry user full rights on it; the user
+          # can't create databases itself (same reason make test-db uses root).
+          MARIADB_DATABASE: pantry_test
           MARIADB_USER: pantry
           MARIADB_PASSWORD: pantry
           MARIADB_ROOT_PASSWORD: root
