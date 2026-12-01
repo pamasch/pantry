@@ -90,6 +90,46 @@ export interface ShoppingList {
   items: ShoppingListItem[];
 }
 
+export type AgentRunStatus = 'awaiting_approval' | 'completed' | 'rejected' | 'failed';
+
+interface AgentStepBase {
+  position: number;
+  inputTokens: number;
+  outputTokens: number;
+  latencyMs: number;
+}
+
+/** A call to the model: what it said and which tools it asked for. */
+export interface AgentModelStep extends AgentStepBase {
+  kind: 'model';
+  tool: null;
+  input: Record<string, never>;
+  output: { stopReason: string; text: string | null; toolCalls: string[] };
+}
+
+/** A tool the model called, with its input and result (or `{ error }`). */
+export interface AgentToolStep extends AgentStepBase {
+  kind: 'tool';
+  tool: string;
+  input: Record<string, unknown>;
+  output: Record<string, unknown>;
+}
+
+/** Discriminated on `kind`: a tool step always has a tool name. */
+export type AgentStep = AgentModelStep | AgentToolStep;
+
+export interface AgentRun {
+  id: number;
+  prompt: string;
+  status: AgentRunStatus;
+  summary: string | null;
+  proposal: { recipeIds: number[]; note: string } | null;
+  shoppingList: ShoppingList | null;
+  usage: { inputTokens: number; outputTokens: number };
+  createdAt: string;
+  steps: AgentStep[];
+}
+
 export interface ApiViolation {
   field: string;
   message: string;

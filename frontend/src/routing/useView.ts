@@ -1,27 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type View = 'pantry' | 'recipes';
+export type View = 'pantry' | 'recipes' | 'agent';
 
 export const VIEW_PATHS: Record<View, string> = {
   pantry: '/pantry',
   recipes: '/recipes',
+  agent: '/agent',
 };
 
 const VIEW_TITLES: Record<View, string> = {
   pantry: 'Pantry',
   recipes: 'Recipes · Pantry',
+  agent: 'Agent · Pantry',
 };
 
 /** Unknown paths (including "/") fall back to the pantry view. */
 export function viewFromPath(path: string): View {
-  return path === VIEW_PATHS.recipes || path.startsWith(`${VIEW_PATHS.recipes}/`) ? 'recipes' : 'pantry';
+  const match = (Object.keys(VIEW_PATHS) as View[]).find(
+    (view) => path === VIEW_PATHS[view] || path.startsWith(`${VIEW_PATHS[view]}/`),
+  );
+  return match ?? 'pantry';
 }
 
 /**
  * The current top-level view, kept in the URL via the History API: each
  * view has a real, shareable path and the back/forward buttons work.
  *
- * Deliberately not a router library: two fixed paths don't need one (see
+ * Deliberately not a router library: a few fixed paths don't need one (see
  * "Keep it lean" in AGENTS.md). Once routes take parameters (e.g.
  * /recipes/:id), switch to React Router or TanStack Router.
  */

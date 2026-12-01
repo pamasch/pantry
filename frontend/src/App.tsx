@@ -8,12 +8,14 @@ import { PantryPage } from './features/pantry/PantryPage';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import { useView, VIEW_PATHS, type View } from './routing/useView';
 
-// Only the first tab ships in the initial bundle; Recipes loads on first visit.
+// Only the first tab ships in the initial bundle; the others load on first visit.
 const RecipesPage = lazy(() => import('./features/recipes/RecipesPage').then((m) => ({ default: m.RecipesPage })));
+const AgentPage = lazy(() => import('./features/agent/AgentPage').then((m) => ({ default: m.AgentPage })));
 
 const TABS: { value: View; label: string }[] = [
   { value: 'pantry', label: 'Pantry' },
   { value: 'recipes', label: 'Recipes' },
+  { value: 'agent', label: 'Agent' },
 ];
 
 function App() {
@@ -48,7 +50,11 @@ function App() {
       </Stack>
 
       <main>
-        <Suspense fallback={null}>{view === 'pantry' ? <PantryPage /> : <RecipesPage />}</Suspense>
+        <Suspense fallback={null}>
+          {view === 'pantry' && <PantryPage />}
+          {view === 'recipes' && <RecipesPage />}
+          {view === 'agent' && <AgentPage />}
+        </Suspense>
       </main>
     </Container>
   );
