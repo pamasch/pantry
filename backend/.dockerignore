@@ -4,7 +4,6 @@ var/log/*
 .env.local
 .env.*.local
 .git
-docker-compose.yml
 var
 tests
 .phpunit.cache

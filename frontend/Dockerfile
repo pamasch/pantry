@@ -1,5 +1,5 @@
 # Dev-oriented image: runs the Vite dev server with HMR against a bind
-# mount of the source (see docker-compose.yml), not a production build.
+# mount of the source (see compose.yaml), not a production build.
 # A production image would be a short `npm run build` stage copied into
 # an nginx image - straightforward, just not what local development needs.
 FROM node:22-alpine

@@ -1,5 +1,12 @@
+# OS / editors
 .DS_Store
 *.swp
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Frontend (backend/.gitignore is managed by Symfony Flex)
+frontend/node_modules/
+frontend/dist/
+frontend/*.local
+*.log

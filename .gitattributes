@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repository, whatever the OS.
+* text=auto eol=lf
+
+# Lockfiles are generated: collapsed in GitHub diffs and language stats.
+backend/composer.lock      linguist-generated=true
+frontend/package-lock.json linguist-generated=true
+backend/symfony.lock       linguist-generated=true
+
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.woff2 binary
