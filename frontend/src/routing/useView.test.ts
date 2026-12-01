@@ -6,6 +6,7 @@ describe('viewFromPath', () => {
   it.each([
     ['/recipes', 'recipes'],
     ['/recipes/5', 'recipes'],
+    ['/agent', 'agent'],
     ['/pantry', 'pantry'],
     ['/', 'pantry'],
     ['/recipesbook', 'pantry'],
