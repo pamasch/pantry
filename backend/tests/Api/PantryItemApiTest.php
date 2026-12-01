@@ -62,4 +62,14 @@ final class PantryItemApiTest extends ApiTestCase
         $this->client->request('DELETE', '/api/pantry-items/'.$item->getId());
         self::assertSame(404, $this->client->getResponse()->getStatusCode());
     }
+
+    public function testUnitDefaultsToGramsWhenOmitted(): void
+    {
+        $flour = $this->createIngredient('Flour');
+
+        $this->jsonRequest('POST', '/api/pantry-items', ['ingredientId' => $flour->getId(), 'amount' => '500']);
+
+        self::assertSame(201, $this->client->getResponse()->getStatusCode());
+        self::assertSame(['amount' => '500.000', 'unit' => 'g'], $this->decodeResponse()['quantity']);
+    }
 }
