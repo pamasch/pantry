@@ -19,6 +19,7 @@ use App\Entity\ShoppingList;
  */
 final class ApiPresenter
 {
+    /** @return array<string, mixed> */
     public static function ingredient(Ingredient $ingredient): array
     {
         return [
@@ -28,6 +29,7 @@ final class ApiPresenter
         ];
     }
 
+    /** @return array<string, mixed> */
     public static function quantity(Quantity $quantity): array
     {
         return [
@@ -36,6 +38,7 @@ final class ApiPresenter
         ];
     }
 
+    /** @return array<string, mixed> */
     public static function pantryItem(PantryItem $item, ?\DateTimeImmutable $asOf = null): array
     {
         return [
@@ -48,6 +51,7 @@ final class ApiPresenter
         ];
     }
 
+    /** @return array<string, mixed> */
     public static function recipe(Recipe $recipe): array
     {
         return [
@@ -67,6 +71,7 @@ final class ApiPresenter
         ];
     }
 
+    /** @return array<string, mixed> */
     public static function recipeRanking(RecipeRanking $ranking): array
     {
         return [
@@ -88,6 +93,7 @@ final class ApiPresenter
         ];
     }
 
+    /** @return array<string, mixed> */
     public static function shoppingList(ShoppingList $shoppingList): array
     {
         return [

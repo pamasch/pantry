@@ -67,6 +67,7 @@ abstract class ApiTestCase extends WebTestCase
         return $recipe;
     }
 
+    /** @param array<string, mixed> $payload */
     protected function jsonRequest(string $method, string $uri, array $payload = []): void
     {
         $this->client->request(
@@ -77,11 +78,20 @@ abstract class ApiTestCase extends WebTestCase
         );
     }
 
+    /**
+     * Response JSON, deliberately left untyped: tests read nested fields and
+     * assert on them, and the assertions are the type check.
+     *
+     * @phpstan-ignore missingType.iterableValue
+     */
     protected function decodeResponse(): array
     {
         $content = $this->client->getResponse()->getContent();
         self::assertNotFalse($content);
 
-        return json_decode($content, true, flags: \JSON_THROW_ON_ERROR);
+        $decoded = json_decode($content, true, flags: \JSON_THROW_ON_ERROR);
+        self::assertIsArray($decoded);
+
+        return $decoded;
     }
 }

@@ -66,6 +66,7 @@ class RecipeRepository extends ServiceEntityRepository
                 ->setParameter('maxMinutes', $filter->maxMinutes);
         }
 
+        /** @var list<array{recipeId: int|string, totalIngredients: int|string, matchedIngredients: int|string, soonestExpiry: ?string}> $rows */
         $rows = $qb->getQuery()->getArrayResult();
 
         // Doctrine returns aggregate scalars as strings; normalize to int.

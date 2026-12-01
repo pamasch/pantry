@@ -30,6 +30,7 @@ enum Unit: string
      * Factor to convert one unit of $this into the dimension's base unit
      * (gram for mass, milliliter for volume, piece for count).
      */
+    /** @return numeric-string */
     public function toBaseFactor(): string
     {
         return match ($this) {

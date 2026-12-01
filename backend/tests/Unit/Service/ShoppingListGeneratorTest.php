@@ -37,8 +37,10 @@ final class ShoppingListGeneratorTest extends TestCase
 
         $items = $shoppingList->getItems();
         self::assertCount(1, $items, 'Milk is fully covered and must not appear on the list.');
-        self::assertSame('Flour', $items->first()->getIngredient()->getName());
-        self::assertTrue($items->first()->getQuantity()->equals(Quantity::of('200', Unit::GRAM)));
+        $item = $items->first();
+        self::assertNotFalse($item);
+        self::assertSame('Flour', $item->getIngredient()->getName());
+        self::assertTrue($item->getQuantity()->equals(Quantity::of('200', Unit::GRAM)));
         self::assertSame('Pancakes shopping', $shoppingList->getName());
     }
 
@@ -64,7 +66,9 @@ final class ShoppingListGeneratorTest extends TestCase
 
         $items = $shoppingList->getItems();
         self::assertCount(1, $items, 'Both recipes are missing flour; it must be merged into one line.');
-        self::assertTrue($items->first()->getQuantity()->equals(Quantity::of('800', Unit::GRAM)));
+        $item = $items->first();
+        self::assertNotFalse($item);
+        self::assertTrue($item->getQuantity()->equals(Quantity::of('800', Unit::GRAM)));
     }
 
     public function testFullyStockedRecipeProducesAnEmptyList(): void

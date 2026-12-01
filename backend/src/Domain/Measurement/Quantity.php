@@ -22,6 +22,7 @@ final class Quantity
 {
     private const int SCALE = 3;
 
+    /** @var numeric-string */
     #[ORM\Column(type: 'string', length: 32)]
     private string $amount;
 
@@ -30,7 +31,12 @@ final class Quantity
 
     public function __construct(string|int|float $amount, Unit $unit)
     {
-        $normalized = bcadd((string) $amount, '0', self::SCALE);
+        $amount = (string) $amount;
+        // bcmath throws a bare ValueError on anything else (e.g. "abc", "1e3").
+        if (!is_numeric($amount) || 1 !== preg_match('/^-?\d+(\.\d+)?$/', $amount)) {
+            throw new \InvalidArgumentException(sprintf('Quantity amount must be a decimal number, got "%s".', $amount));
+        }
+        $normalized = bcadd($amount, '0', self::SCALE);
         if (bccomp($normalized, '0', self::SCALE) < 0) {
             throw new \InvalidArgumentException(sprintf('Quantity amount cannot be negative, got "%s".', $amount));
         }
