@@ -6,6 +6,7 @@ namespace App\DataFixtures;
 
 use App\Domain\Measurement\Quantity;
 use App\Domain\Measurement\Unit;
+use App\Domain\Recipe\Diet;
 use App\Entity\Ingredient;
 use App\Entity\PantryItem;
 use App\Entity\Recipe;
@@ -43,14 +44,14 @@ final class AppFixtures extends Fixture
         $manager->persist(new PantryItem($butter, Quantity::of('200', Unit::GRAM), $today->modify('+20 days')));
         $manager->persist(new PantryItem($tomatoSauce, Quantity::of('400', Unit::GRAM), $today->modify('+180 days')));
 
-        $pancakes = new Recipe('Pancakes', servings: 4, instructions: 'Whisk, rest 10 min, fry until golden on both sides.');
+        $pancakes = new Recipe('Pancakes', servings: 4, instructions: 'Whisk, rest 10 min, fry until golden on both sides.', cookingMinutes: 25, diet: Diet::VEGETARIAN);
         $pancakes->addIngredient($flour, Quantity::of('250', Unit::GRAM));
         $pancakes->addIngredient($milk, Quantity::of('400', Unit::MILLILITER));
         $pancakes->addIngredient($eggs, Quantity::of('2', Unit::PIECE));
         $pancakes->addIngredient($butter, Quantity::of('30', Unit::GRAM));
         $manager->persist($pancakes);
 
-        $lasagna = new Recipe('Lasagna', servings: 6, instructions: 'Layer pasta, sauce and beef; bake 40 min at 180C.');
+        $lasagna = new Recipe('Lasagna', servings: 6, instructions: 'Layer pasta, sauce and beef; bake 40 min at 180C.', cookingMinutes: 70);
         $lasagna->addIngredient($pasta, Quantity::of('500', Unit::GRAM));
         $lasagna->addIngredient($groundBeef, Quantity::of('600', Unit::GRAM));
         $lasagna->addIngredient($tomatoSauce, Quantity::of('700', Unit::GRAM));

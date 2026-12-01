@@ -54,6 +54,8 @@ final class ApiPresenter
             'id' => $recipe->getId(),
             'title' => $recipe->getTitle(),
             'servings' => $recipe->getServings(),
+            'cookingMinutes' => $recipe->getCookingMinutes(),
+            'diet' => $recipe->getDiet()->value,
             'instructions' => $recipe->getInstructions(),
             'ingredients' => array_map(
                 static fn ($ri) => [

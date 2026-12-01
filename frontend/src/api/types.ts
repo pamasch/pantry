@@ -14,6 +14,14 @@ export const UNIT_LABELS: Record<Unit, string> = {
   pcs: 'pcs',
 };
 
+export type Diet = 'omnivore' | 'vegetarian' | 'vegan';
+
+export const DIET_LABELS: Record<Diet, string> = {
+  omnivore: 'Any diet',
+  vegetarian: 'Vegetarian',
+  vegan: 'Vegan',
+};
+
 export type ExpiryState = 'unknown' | 'fresh' | 'expiring_soon' | 'expired';
 
 export interface Quantity {
@@ -45,6 +53,8 @@ export interface Recipe {
   id: number;
   title: string;
   servings: number;
+  cookingMinutes: number | null;
+  diet: Diet;
   instructions: string | null;
   ingredients: RecipeIngredientLine[];
 }

@@ -6,7 +6,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { RecipeRanking } from '../../api/types';
-import { UNIT_LABELS } from '../../api/types';
+import { DIET_LABELS, UNIT_LABELS } from '../../api/types';
 
 export interface RecipeCardProps {
   ranking: RecipeRanking;
@@ -46,6 +46,8 @@ export function RecipeCard({ ranking, selected, onToggleSelected }: RecipeCardPr
 
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
           Serves {ranking.recipe.servings}
+          {ranking.recipe.cookingMinutes !== null && <> · {ranking.recipe.cookingMinutes} min</>}
+          {ranking.recipe.diet !== 'omnivore' && <> · {DIET_LABELS[ranking.recipe.diet]}</>}
           {ranking.soonestExpiry && <> · uses something expiring {ranking.soonestExpiry}</>}
         </Typography>
 

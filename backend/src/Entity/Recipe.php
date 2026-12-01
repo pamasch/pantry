@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Domain\Measurement\Quantity;
+use App\Domain\Recipe\Diet;
 use App\Repository\RecipeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -32,15 +33,30 @@ class Recipe
     #[Assert\Positive]
     private int $servings = 1;
 
+    /** Total time from start to table, in minutes; null if unknown. */
+    #[ORM\Column(type: 'smallint', nullable: true)]
+    #[Assert\Positive]
+    private ?int $cookingMinutes = null;
+
+    #[ORM\Column(length: 20, enumType: Diet::class, options: ['default' => 'omnivore'])]
+    private Diet $diet = Diet::OMNIVORE;
+
     /** @var Collection<int, RecipeIngredient> */
     #[ORM\OneToMany(mappedBy: 'recipe', targetEntity: RecipeIngredient::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $recipeIngredients;
 
-    public function __construct(string $title, int $servings = 1, ?string $instructions = null)
-    {
+    public function __construct(
+        string $title,
+        int $servings = 1,
+        ?string $instructions = null,
+        ?int $cookingMinutes = null,
+        Diet $diet = Diet::OMNIVORE,
+    ) {
         $this->title = $title;
         $this->servings = $servings;
         $this->instructions = $instructions;
+        $this->cookingMinutes = $cookingMinutes;
+        $this->diet = $diet;
         $this->recipeIngredients = new ArrayCollection();
     }
 
@@ -77,6 +93,26 @@ class Recipe
     public function setServings(int $servings): void
     {
         $this->servings = $servings;
+    }
+
+    public function getCookingMinutes(): ?int
+    {
+        return $this->cookingMinutes;
+    }
+
+    public function setCookingMinutes(?int $cookingMinutes): void
+    {
+        $this->cookingMinutes = $cookingMinutes;
+    }
+
+    public function getDiet(): Diet
+    {
+        return $this->diet;
+    }
+
+    public function setDiet(Diet $diet): void
+    {
+        $this->diet = $diet;
     }
 
     public function addIngredient(Ingredient $ingredient, Quantity $quantity): RecipeIngredient

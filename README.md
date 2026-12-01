@@ -89,7 +89,7 @@ lint and type-check/build, on every push and pull request.
 ## The domain model
 
 - **`Ingredient`** 1:n **`PantryItem`** (quantity, unit, best-before date)
-- **`Recipe`** n:m **`Ingredient`** via **`RecipeIngredient`** (a join
+- **`Recipe`** (with optional cooking time and a **`Diet`**: omnivore, vegetarian or vegan; vegan also counts as vegetarian) n:m **`Ingredient`** via **`RecipeIngredient`** (a join
   entity, not a plain `ManyToMany`, because it needs to carry the required
   quantity)
 - **`ShoppingList`** 1:n **`ShoppingListItem`**
@@ -124,7 +124,7 @@ ingredients expiring within 7 days.
 | GET | `/api/recipes` | List recipes |
 | POST | `/api/recipes` | Create a recipe with its ingredients |
 | GET | `/api/recipes/{id}` | One recipe |
-| GET | `/api/recipes/ranked` | Recipes ranked against the current pantry |
+| GET | `/api/recipes/ranked` | Recipes ranked against the current pantry; optional `?diet=vegetarian&maxMinutes=30` |
 | POST | `/api/shopping-lists/generate` | Build a shopping list for one or more recipes |
 | GET | `/api/shopping-lists/{id}` | One shopping list |
 

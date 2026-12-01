@@ -12,11 +12,12 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { apiRequest } from '../../api/client';
 import { useApi, useMutation } from '../../api/useApi';
-import type { Ingredient, Recipe, RecipeRanking, ShoppingList, Unit } from '../../api/types';
-import { UNIT_LABELS } from '../../api/types';
+import type { Diet, Ingredient, Recipe, RecipeRanking, ShoppingList, Unit } from '../../api/types';
+import { DIET_LABELS, UNIT_LABELS } from '../../api/types';
 import { RecipeCard } from './RecipeCard';
 
 const UNITS: Unit[] = ['g', 'kg', 'ml', 'l', 'pcs'];
+const DIETS: Diet[] = ['omnivore', 'vegetarian', 'vegan'];
 
 interface IngredientRow {
   ingredientId: string;
@@ -38,12 +39,16 @@ export function RecipesPage() {
 
   const [title, setTitle] = useState('');
   const [servings, setServings] = useState('4');
+  const [cookingMinutes, setCookingMinutes] = useState('');
+  const [diet, setDiet] = useState<Diet>('omnivore');
   const [rows, setRows] = useState<IngredientRow[]>([emptyRow()]);
   const [formError, setFormError] = useState<string | null>(null);
 
   const createRecipe = useMutation(async (payload: {
     title: string;
     servings: number;
+    cookingMinutes: number | null;
+    diet: Diet;
     ingredients: { ingredientId: number; amount: string; unit: Unit }[];
   }) => apiRequest<Recipe>('/recipes', { method: 'POST', body: payload }));
 
@@ -97,6 +102,8 @@ export function RecipesPage() {
       await createRecipe.mutate({
         title: title.trim(),
         servings: Number(servings) || 1,
+        cookingMinutes: cookingMinutes ? Number(cookingMinutes) : null,
+        diet,
         ingredients: validRows.map((row) => ({
           ingredientId: Number(row.ingredientId),
           amount: row.amount,
@@ -106,6 +113,8 @@ export function RecipesPage() {
 
       setTitle('');
       setServings('4');
+      setCookingMinutes('');
+      setDiet('omnivore');
       setRows([emptyRow()]);
       ranking.refetch();
     } catch (error) {
@@ -192,6 +201,21 @@ export function RecipesPage() {
             sx={{ width: 100 }}
             slotProps={{ htmlInput: { min: 1 } }}
           />
+          <TextField
+            label="Minutes"
+            type="number"
+            value={cookingMinutes}
+            onChange={(e) => setCookingMinutes(e.target.value)}
+            sx={{ width: 100 }}
+            slotProps={{ htmlInput: { min: 1 } }}
+          />
+          <TextField select label="Diet" value={diet} onChange={(e) => setDiet(e.target.value as Diet)} sx={{ width: 140 }}>
+            {DIETS.map((option) => (
+              <MenuItem key={option} value={option}>
+                {DIET_LABELS[option]}
+              </MenuItem>
+            ))}
+          </TextField>
         </Stack>
 
         <Stack spacing={1.5}>

@@ -6,6 +6,9 @@ namespace App\Controller;
 
 use App\Dto\Request\CreateRecipeRequest;
 use App\Domain\Measurement\Quantity;
+use App\Domain\Recipe\Diet;
+use App\Domain\Recipe\RecipeFilter;
+use App\Dto\Request\RankedRecipesQuery;
 use App\Entity\Recipe;
 use App\Presentation\ApiPresenter;
 use App\Repository\IngredientRepository;
@@ -13,6 +16,7 @@ use App\Repository\RecipeRepository;
 use App\Service\RecipeRankingService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,9 +33,12 @@ final class RecipeController extends AbstractApiController
     }
 
     #[Route('/ranked', methods: ['GET'])]
-    public function ranked(RecipeRankingService $rankingService): JsonResponse
-    {
-        $rankings = array_map(ApiPresenter::recipeRanking(...), $rankingService->rank());
+    public function ranked(
+        RecipeRankingService $rankingService,
+        #[MapQueryString(validationFailedStatusCode: 422)] ?RankedRecipesQuery $query = null,
+    ): JsonResponse {
+        $filter = $query?->toFilter() ?? RecipeFilter::none();
+        $rankings = array_map(ApiPresenter::recipeRanking(...), $rankingService->rank(filter: $filter));
 
         return new JsonResponse(['recipes' => $rankings]);
     }
@@ -53,7 +60,13 @@ final class RecipeController extends AbstractApiController
         IngredientRepository $ingredientRepository,
         EntityManagerInterface $entityManager,
     ): JsonResponse {
-        $recipe = new Recipe($payload->title, $payload->servings, $payload->instructions);
+        $recipe = new Recipe(
+            $payload->title,
+            $payload->servings,
+            $payload->instructions,
+            $payload->cookingMinutes,
+            Diet::from($payload->diet),
+        );
 
         foreach ($payload->ingredients as $ingredientRequest) {
             $ingredient = $this->findIngredientOrFail($ingredientRepository, $ingredientRequest->ingredientId);

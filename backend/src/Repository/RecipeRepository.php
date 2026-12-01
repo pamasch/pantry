@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Domain\Recipe\Diet;
+use App\Domain\Recipe\RecipeFilter;
 use App\Entity\PantryItem;
 use App\Entity\Recipe;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -32,11 +34,14 @@ class RecipeRepository extends ServiceEntityRepository
      * object, not in a database engine. RecipeRankingService combines this
      * coarse candidate list with that precise, per-ingredient scoring.
      *
+     * Hard constraints ($filter: diet, maximum cooking time) are applied
+     * here too, so recipes that can't be served are never scored at all.
+     *
      * @return list<array{recipeId: int, totalIngredients: int, matchedIngredients: int, soonestExpiry: ?string}>
      */
-    public function findRankingCandidates(): array
+    public function findRankingCandidates(RecipeFilter $filter = new RecipeFilter()): array
     {
-        $rows = $this->createQueryBuilder('r')
+        $qb = $this->createQueryBuilder('r')
             ->select('r.id AS recipeId')
             ->addSelect('COUNT(DISTINCT ri.id) AS totalIngredients')
             ->addSelect('COUNT(DISTINCT CASE WHEN pi.id IS NOT NULL THEN ri.id ELSE NULL END) AS matchedIngredients')
@@ -50,9 +55,18 @@ class RecipeRepository extends ServiceEntityRepository
             )
             ->groupBy('r.id')
             ->orderBy('matchedIngredients', 'DESC')
-            ->addOrderBy('soonestExpiry', 'ASC')
-            ->getQuery()
-            ->getArrayResult();
+            ->addOrderBy('soonestExpiry', 'ASC');
+
+        if (null !== $filter->diet) {
+            $qb->andWhere('r.diet IN (:diets)')
+                ->setParameter('diets', array_map(static fn (Diet $diet): string => $diet->value, Diet::satisfying($filter->diet)));
+        }
+        if (null !== $filter->maxMinutes) {
+            $qb->andWhere('r.cookingMinutes IS NOT NULL AND r.cookingMinutes <= :maxMinutes')
+                ->setParameter('maxMinutes', $filter->maxMinutes);
+        }
+
+        $rows = $qb->getQuery()->getArrayResult();
 
         // Doctrine returns aggregate scalars as strings; normalize to int.
         return array_map(

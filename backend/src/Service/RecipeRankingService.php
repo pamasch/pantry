@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Domain\Recipe\RecipeFilter;
 use App\Domain\Recipe\RecipeIngredientCoverage;
 use App\Domain\Recipe\RecipeRanking;
 use App\Repository\RecipeRepository;
@@ -41,10 +42,10 @@ final class RecipeRankingService
     /**
      * @return RecipeRanking[] ranked best (highest score) first
      */
-    public function rank(?\DateTimeImmutable $asOf = null, int $limit = 20): array
+    public function rank(?\DateTimeImmutable $asOf = null, int $limit = 20, ?RecipeFilter $filter = null): array
     {
         $asOf ??= new \DateTimeImmutable();
-        $candidates = $this->recipeRepository->findRankingCandidates();
+        $candidates = $this->recipeRepository->findRankingCandidates($filter ?? RecipeFilter::none());
 
         $rankings = [];
         foreach ($candidates as $candidate) {
