@@ -102,4 +102,20 @@ final class QuantityTest extends TestCase
         self::assertSame('1.5 kg', (string) Quantity::of('1.500', Unit::KILOGRAM));
         self::assertSame('2 pcs', (string) Quantity::of('2.000', Unit::PIECE));
     }
+
+    /** @return iterable<string, array{string}> */
+    public static function nonDecimalAmounts(): iterable
+    {
+        yield 'letters' => ['abc'];
+        yield 'exponent' => ['1e3'];
+        yield 'empty' => [''];
+        yield 'comma decimal' => ['1,5'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('nonDecimalAmounts')]
+    public function testRejectsAmountsThatAreNotPlainDecimals(string $amount): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        Quantity::of($amount, Unit::GRAM);
+    }
 }
