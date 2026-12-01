@@ -6,6 +6,8 @@ namespace App\Presentation;
 
 use App\Domain\Measurement\Quantity;
 use App\Domain\Recipe\RecipeRanking;
+use App\Entity\AgentRun;
+use App\Entity\AgentStep;
 use App\Entity\Ingredient;
 use App\Entity\PantryItem;
 use App\Entity\Recipe;
@@ -108,6 +110,34 @@ final class ApiPresenter
                     'checked' => $item->isChecked(),
                 ],
                 $shoppingList->getItems()->toArray(),
+            ),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public static function agentRun(AgentRun $run): array
+    {
+        return [
+            'id' => $run->getId(),
+            'prompt' => $run->getPrompt(),
+            'status' => $run->getStatus()->value,
+            'summary' => $run->getSummary(),
+            'proposal' => $run->getProposal(),
+            'shoppingList' => null !== $run->getShoppingList() ? self::shoppingList($run->getShoppingList()) : null,
+            'usage' => ['inputTokens' => $run->getInputTokens(), 'outputTokens' => $run->getOutputTokens()],
+            'createdAt' => $run->getCreatedAt()->format('Y-m-d\TH:i:sP'),
+            'steps' => array_map(
+                static fn (AgentStep $step): array => [
+                    'position' => $step->getPosition(),
+                    'kind' => $step->getKind(),
+                    'tool' => $step->getTool(),
+                    'input' => $step->getInput(),
+                    'output' => $step->getOutput(),
+                    'inputTokens' => $step->getInputTokens(),
+                    'outputTokens' => $step->getOutputTokens(),
+                    'latencyMs' => $step->getLatencyMs(),
+                ],
+                $run->getSteps()->toArray(),
             ),
         ];
     }

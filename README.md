@@ -137,10 +137,32 @@ ingredients expiring within 7 days.
 | GET | `/api/recipes/ranked` | Recipes ranked against the current pantry; optional `?diet=vegetarian&maxMinutes=30` |
 | POST | `/api/shopping-lists/generate` | Build a shopping list for one or more recipes |
 | GET | `/api/shopping-lists/{id}` | One shopping list |
+| POST | `/api/agent/runs` | Ask the Pantry Agent (`{"prompt": "..."}`); returns the run with its step timeline |
+| GET | `/api/agent/runs/{id}` | One agent run |
+| POST | `/api/agent/runs/{id}/approve` | Approve the proposed plan: creates its shopping list |
+| POST | `/api/agent/runs/{id}/reject` | Reject the proposed plan |
 
 Validation errors come back as `422` with
 `{"error": {"message", "violations": [{"field", "message"}]}}`
 (`backend/src/EventListener/ApiExceptionListener.php`).
+
+## Pantry Agent
+
+Ask in plain words, e.g. *"Plan 3 dinners, vegetarian, max 30 minutes,
+use what expires first"*. The agent (Claude, through the Messages API)
+calls the app's own read-only tools (pantry, ranking with filters, recipe
+details) and proposes a plan. Nothing is written until you approve it;
+approval generates the shopping list. Every model and tool call is stored
+with tokens and latency. Design: [ADR 0007](docs/adr/0007-pantry-agent.md).
+
+It's off by default. To enable it, put a key in `backend/.env.local`
+(git-ignored):
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Tests never call the API: they script the model with `FakeLlmClient`.
 
 ## Architecture decisions
 
@@ -150,6 +172,7 @@ Validation errors come back as `422` with
 4. [Docker Compose dev setup](docs/adr/0004-docker-compose-dev-setup.md)
 5. [Hand-rolled API presenters](docs/adr/0005-hand-rolled-api-presenters.md)
 6. [MUI for UI primitives](docs/adr/0006-mui-for-ui-primitives.md), with the app's own components on top
+7. [Pantry Agent](docs/adr/0007-pantry-agent.md): an LLM plans, the deterministic core decides
 
 Rules for AI coding agents working in this repo are in [`AGENTS.md`](AGENTS.md).
 

@@ -18,6 +18,7 @@ A portfolio project; the stack is fixed. Don't swap a piece for something "simpl
 - **Responses go through `App\Presentation\ApiPresenter`**, not the Serializer. No `#[Groups]` on entities ([ADR 0005](docs/adr/0005-hand-rolled-api-presenters.md)).
 - **Ranking is split** ([ADR 0003](docs/adr/0003-ranking-dql-and-domain-split.md)): `RecipeRepository::findRankingCandidates()` does coarse work and hard filters (diet, cooking time) in DQL; `RecipeRankingService` + `PantryCoverageCalculator` do unit-aware scoring in PHP. No quantity math in SQL.
 - **Stock leaves the pantry only through `PantryConsumer`**: soonest-expiring lots first, all-or-nothing.
+- **Pantry Agent** ([ADR 0007](docs/adr/0007-pantry-agent.md)): tools in `AgentToolbox` only wrap existing services and validate model input like any request; anything with a side effect is a proposal a person approves. Guardrails (allowlist, step limit, token budget) stay in `AgentService`, not the prompt. Only `AnthropicLlmClient` touches the SDK; tests script `FakeLlmClient` and never call the API.
 - **Services that get mocked depend on an interface** (e.g. `PantryCoverageCalculatorInterface`); PHPUnit can't double a `final` class.
 
 ## Frontend conventions
