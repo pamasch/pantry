@@ -5,6 +5,13 @@ updates:
   - package-ecosystem: composer
     directory: /backend
     schedule: { interval: weekly }
+    # The stack is fixed on Symfony 7.4 LTS (ADR 0001): framework majors are
+    # a deliberate upgrade with an ADR, not a weekly PR.
+    ignore:
+      - dependency-name: "symfony/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "doctrine/*"
+        update-types: ["version-update:semver-major"]
     groups:
       symfony:
         patterns: ["symfony/*"]
@@ -23,6 +30,10 @@ updates:
   - package-ecosystem: docker
     directories: [/backend, /frontend]
     schedule: { interval: monthly }
+    ignore:
+      # Node: only LTS releases (even majors), moved by hand.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

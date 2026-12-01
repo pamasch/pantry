@@ -52,7 +52,7 @@ php bin/console doctrine:fixtures:load   # optional sample data
 php -S 127.0.0.1:8080 -t public
 ```
 
-**Frontend** (needs Node 22+):
+**Frontend** (needs Node 24+):
 
 ```bash
 cd frontend
