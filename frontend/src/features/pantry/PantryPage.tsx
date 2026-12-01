@@ -29,7 +29,7 @@ const EMPTY_FORM: NewPantryItemForm = {
   ingredientId: NEW_INGREDIENT,
   newIngredientName: '',
   amount: '',
-  unit: 'pcs',
+  unit: 'g',
   bestBeforeDate: '',
 };
 

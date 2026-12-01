@@ -18,5 +18,5 @@ final class RecipeIngredientRequest
     public string $amount = '0';
 
     #[Assert\NotNull]
-    public Unit $unit = Unit::PIECE;
+    public Unit $unit = Unit::GRAM;
 }

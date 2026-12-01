@@ -26,7 +26,7 @@ interface IngredientRow {
 }
 
 function emptyRow(): IngredientRow {
-  return { ingredientId: '', amount: '', unit: 'pcs' };
+  return { ingredientId: '', amount: '', unit: 'g' };
 }
 
 export function RecipesPage() {

@@ -18,7 +18,7 @@ final class CreatePantryItemRequest
     public string $amount = '0';
 
     #[Assert\NotNull]
-    public Unit $unit = Unit::PIECE;
+    public Unit $unit = Unit::GRAM;
 
     public ?\DateTimeImmutable $bestBeforeDate = null;
 
