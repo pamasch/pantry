@@ -148,3 +148,7 @@ Validation errors come back as `422` with
 6. [MUI for UI primitives](docs/adr/0006-mui-for-ui-primitives.md), with the app's own components on top
 
 Rules for AI coding agents working in this repo are in [`AGENTS.md`](AGENTS.md).
+
+## License
+
+[MIT](LICENSE)
