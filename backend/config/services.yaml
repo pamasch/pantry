@@ -21,3 +21,9 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        # Scripted model instead of the real API: tests never need a key or network.
+        App\Tests\Agent\FakeLlmClient: ~
+        App\Agent\Llm\LlmClient: '@App\Tests\Agent\FakeLlmClient'
