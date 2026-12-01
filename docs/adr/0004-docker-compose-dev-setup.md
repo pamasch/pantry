@@ -35,6 +35,13 @@ about this project is deployed.
   `npm run build` output served as static files (or from a CDN) rather
   than a running dev server. That split is called out in the Dockerfiles'
   own comments and in the README, not left implicit.
+- PHP's built-in server handles **one request at a time**. That's fine
+  for a CRUD API, but any long-lived response (Server-Sent Events, a
+  slow external API call) blocks every other request until it finishes.
+  A feature that needs one must either switch the backend to php-fpm or
+  FrankenPHP, or use short polling instead.
+- Images use Alpine bases and drop their build toolchains in the same
+  layer (see the "Keep it lean" rules in `AGENTS.md`).
 - The backend's `docker/entrypoint.sh` waits for the database over a
   plain TCP check (not a Doctrine command) before creating the database
   and running migrations - a Doctrine readiness check would need the

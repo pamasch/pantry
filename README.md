@@ -74,9 +74,9 @@ make test-frontend
 Without Docker:
 
 ```bash
-# Backend: 17 Quantity/ExpiryState unit tests, 6 mocked service unit
-# tests, 14 WebTestCase API tests against a real database (each wrapped
-# in a transaction and rolled back by dama/doctrine-test-bundle)
+# Backend: domain unit tests (Quantity, ExpiryState, Diet), service unit
+# tests with mocked dependencies, and API tests against a real database
+# (each wrapped in a transaction rolled back by dama/doctrine-test-bundle)
 cd backend && php bin/phpunit
 
 # Frontend: Vitest + React Testing Library
@@ -89,22 +89,27 @@ lint and type-check/build, on every push and pull request.
 ## The domain model
 
 - **`Ingredient`** 1:n **`PantryItem`** (quantity, unit, best-before date)
-- **`Recipe`** (with optional cooking time and a **`Diet`**: omnivore, vegetarian or vegan; vegan also counts as vegetarian) n:m **`Ingredient`** via **`RecipeIngredient`** (a join
-  entity, not a plain `ManyToMany`, because it needs to carry the required
-  quantity)
+- **`Recipe`** n:m **`Ingredient`** via **`RecipeIngredient`** (a join
+  entity, not a plain `ManyToMany`, because it carries the required
+  quantity). Recipes also have an optional cooking time and a **`Diet`**:
+  omnivore, vegetarian or vegan, where vegan also counts as vegetarian.
 - **`ShoppingList`** 1:n **`ShoppingListItem`**
 - **`Quantity`** — a Doctrine Embeddable value object (amount + unit),
   backed by `bcmath` decimal strings rather than float, with its own unit
   conversion, addition, subtraction and coverage-ratio logic. See
   `backend/src/Domain/Measurement/Quantity.php`.
+- **`PantryConsumer`** takes stock out (e.g. after cooking) from the
+  soonest-expiring lots first. It is all-or-nothing: if anything is short,
+  nothing changes.
 
 ### Recipe ranking
 
 `RecipeRepository::findRankingCandidates()` is one DQL query that joins
 `recipe_ingredient` to `pantry_item` and aggregates, per recipe, how many
 required ingredients are present at all and the soonest best-before date
-among them. It deliberately does **not** do unit-aware quantity math in
-SQL — converting "200 g" against "1 kg" is the `Quantity` value object's
+among them, and applies the hard filters (diet, maximum cooking time) so
+excluded recipes are never scored. It deliberately does **not** do
+unit-aware quantity math in SQL — converting "200 g" against "1 kg" is the `Quantity` value object's
 job, not the database's. `RecipeRankingService` combines that coarse
 candidate list with precise per-ingredient coverage (via
 `PantryCoverageCalculator`) and scores each recipe as
@@ -135,7 +140,11 @@ Validation errors come back as `422` with
 
 ## Architecture decisions
 
-See [`docs/adr/`](docs/adr/) for the reasoning behind: the stack choice,
-`Quantity` as an embeddable, the DQL/domain split for ranking, hand-rolled
-API presenters instead of serializer groups, the Docker dev setup, and
-MUI for UI primitives (with the app's own components on top).
+1. [Stack choice](docs/adr/0001-stack-choice.md): Symfony + React, not a JS-only stack
+2. [`Quantity` as a value object](docs/adr/0002-quantity-value-object.md)
+3. [Ranking split between DQL and the domain](docs/adr/0003-ranking-dql-and-domain-split.md)
+4. [Docker Compose dev setup](docs/adr/0004-docker-compose-dev-setup.md)
+5. [Hand-rolled API presenters](docs/adr/0005-hand-rolled-api-presenters.md)
+6. [MUI for UI primitives](docs/adr/0006-mui-for-ui-primitives.md), with the app's own components on top
+
+Rules for AI coding agents working in this repo are in [`AGENTS.md`](AGENTS.md).
