@@ -6,7 +6,7 @@ import { RecipeCard } from './RecipeCard';
 
 function ranking(overrides: Partial<RecipeRanking> = {}): RecipeRanking {
   return {
-    recipe: { id: 1, title: 'Pancakes', servings: 4, instructions: null, ingredients: [] },
+    recipe: { id: 1, title: 'Pancakes', servings: 4, cookingMinutes: null, diet: 'omnivore', instructions: null, ingredients: [] },
     score: 1,
     overallCoverage: 1,
     isFullyAvailable: true,
@@ -60,5 +60,14 @@ describe('RecipeCard', () => {
     screen.getByRole('checkbox').click();
 
     expect(onToggleSelected).toHaveBeenCalledOnce();
+  });
+
+  it('shows cooking time and a non-default diet in the meta line', () => {
+    const quick = ranking();
+    quick.recipe = { ...quick.recipe, cookingMinutes: 25, diet: 'vegetarian' };
+
+    renderWithTheme(<RecipeCard ranking={quick} selected={false} onToggleSelected={vi.fn()} />);
+
+    expect(screen.getByText(/25 min · Vegetarian/)).toBeInTheDocument();
   });
 });
