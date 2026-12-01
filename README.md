@@ -121,6 +121,7 @@ ingredients expiring within 7 days.
 | GET | `/api/pantry-items` | List pantry items, each with its expiry state |
 | POST | `/api/pantry-items` | Add stock |
 | DELETE | `/api/pantry-items/{id}` | Remove stock |
+| POST | `/api/pantry-items/consume` | Use up stock, soonest-expiring first; all-or-nothing (`422` lists what's short) |
 | GET | `/api/recipes` | List recipes |
 | POST | `/api/recipes` | Create a recipe with its ingredients |
 | GET | `/api/recipes/{id}` | One recipe |
