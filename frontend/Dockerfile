@@ -2,7 +2,7 @@
 # mount of the source (see compose.yaml), not a production build.
 # A production image would be a short `npm run build` stage copied into
 # an nginx image - straightforward, just not what local development needs.
-FROM node:22-alpine
+FROM node:25-alpine
 
 WORKDIR /app
 
