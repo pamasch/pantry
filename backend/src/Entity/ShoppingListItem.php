@@ -42,11 +42,6 @@ class ShoppingListItem
         return $this->id;
     }
 
-    public function getShoppingList(): ShoppingList
-    {
-        return $this->shoppingList;
-    }
-
     public function getIngredient(): Ingredient
     {
         return $this->ingredient;
@@ -60,15 +55,5 @@ class ShoppingListItem
     public function isChecked(): bool
     {
         return $this->checked;
-    }
-
-    public function check(): void
-    {
-        $this->checked = true;
-    }
-
-    public function uncheck(): void
-    {
-        $this->checked = false;
     }
 }

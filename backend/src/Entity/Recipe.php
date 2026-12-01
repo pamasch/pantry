@@ -70,19 +70,9 @@ class Recipe
         return $this->title;
     }
 
-    public function rename(string $title): void
-    {
-        $this->title = $title;
-    }
-
     public function getInstructions(): ?string
     {
         return $this->instructions;
-    }
-
-    public function setInstructions(?string $instructions): void
-    {
-        $this->instructions = $instructions;
     }
 
     public function getServings(): int
@@ -90,29 +80,14 @@ class Recipe
         return $this->servings;
     }
 
-    public function setServings(int $servings): void
-    {
-        $this->servings = $servings;
-    }
-
     public function getCookingMinutes(): ?int
     {
         return $this->cookingMinutes;
     }
 
-    public function setCookingMinutes(?int $cookingMinutes): void
-    {
-        $this->cookingMinutes = $cookingMinutes;
-    }
-
     public function getDiet(): Diet
     {
         return $this->diet;
-    }
-
-    public function setDiet(Diet $diet): void
-    {
-        $this->diet = $diet;
     }
 
     public function addIngredient(Ingredient $ingredient, Quantity $quantity): RecipeIngredient
@@ -121,11 +96,6 @@ class Recipe
         $this->recipeIngredients->add($recipeIngredient);
 
         return $recipeIngredient;
-    }
-
-    public function removeIngredient(RecipeIngredient $recipeIngredient): void
-    {
-        $this->recipeIngredients->removeElement($recipeIngredient);
     }
 
     /** @return Collection<int, RecipeIngredient> */

@@ -19,7 +19,7 @@ class PantryItem
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: Ingredient::class, inversedBy: 'pantryItems')]
+    #[ORM\ManyToOne(targetEntity: Ingredient::class)]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
     private Ingredient $ingredient;
@@ -66,19 +66,9 @@ class PantryItem
         $this->quantity = $this->quantity->subtract($amount);
     }
 
-    public function restock(Quantity $amount): void
-    {
-        $this->quantity = $this->quantity->add($amount);
-    }
-
     public function getBestBeforeDate(): ?\DateTimeImmutable
     {
         return $this->bestBeforeDate;
-    }
-
-    public function setBestBeforeDate(?\DateTimeImmutable $bestBeforeDate): void
-    {
-        $this->bestBeforeDate = $bestBeforeDate;
     }
 
     public function getPurchasedAt(): \DateTimeImmutable

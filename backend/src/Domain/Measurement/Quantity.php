@@ -54,11 +54,6 @@ final class Quantity
         return $this->amount;
     }
 
-    public function amountAsFloat(): float
-    {
-        return (float) $this->amount;
-    }
-
     public function unit(): Unit
     {
         return $this->unit;

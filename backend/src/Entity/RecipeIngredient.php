@@ -45,11 +45,6 @@ class RecipeIngredient
         return $this->id;
     }
 
-    public function getRecipe(): Recipe
-    {
-        return $this->recipe;
-    }
-
     public function getIngredient(): Ingredient
     {
         return $this->ingredient;
@@ -58,10 +53,5 @@ class RecipeIngredient
     public function getQuantity(): Quantity
     {
         return $this->quantity;
-    }
-
-    public function setQuantity(Quantity $quantity): void
-    {
-        $this->quantity = $quantity;
     }
 }

@@ -17,9 +17,4 @@ class IngredientRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Ingredient::class);
     }
-
-    public function findOneByName(string $name): ?Ingredient
-    {
-        return $this->findOneBy(['name' => $name]);
-    }
 }
