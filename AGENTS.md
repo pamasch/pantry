@@ -41,6 +41,7 @@ Size is checked on every change, not cleaned up later.
 
 - `make test` runs both suites inside the containers (start them with `make up`); `make test-backend` / `make test-frontend` run one. Dependencies live in the containers, so don't run `phpunit`/`npm` on the host.
 - Backend tests use a real MariaDB (`pantry_test`, rolled back per test by `dama/doctrine-test-bundle`). Never switch to SQLite or an in-memory DB.
+- `make lint` runs PHPStan (level 9), PHP CS Fixer and Prettier checks, oxlint and the container lint; `make fmt` formats everything. Fix PHPStan findings rather than adding them to a baseline or ignore list.
 - Both suites and `make lint` must pass before a commit. Iterate on the relevant suite; run everything before calling a change done.
 
 ## Git

@@ -8,7 +8,7 @@ ARGS    ?=
 
 .DEFAULT_GOAL := help
 .PHONY: help up down restart build rebuild ps logs \
-        test test-backend test-frontend test-db lint check \
+        test test-backend test-frontend test-db lint analyse fmt check \
         migrate migration fixtures console composer npm db sh-backend sh-frontend \
         clean
 
@@ -52,9 +52,19 @@ test-backend: test-db ## PHPUnit: unit + API tests against pantry_test
 test-frontend: ## Frontend test suite with React Testing Library
 	$(FRONT) npm run test -- $(ARGS)
 
-lint: ## Frontend lint (oxlint) + Symfony container check
-	$(FRONT) npm run lint
+lint: analyse ## Static checks: PHPStan, formatting, oxlint, container
+	$(BACKEND) vendor/bin/php-cs-fixer check --show-progress=none
 	$(BACKEND) php bin/console lint:container
+	$(FRONT) npm run format:check
+	$(FRONT) npm run lint
+
+analyse: ## PHPStan (level 9) on backend src + tests
+	$(BACKEND) php bin/console cache:warmup -q
+	$(BACKEND) vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+fmt: ## Format all code (PHP CS Fixer + Prettier)
+	$(BACKEND) vendor/bin/php-cs-fixer fix --show-progress=none
+	$(FRONT) npm run format
 
 check: lint test ## Everything CI runs: lint, type-check/build, tests
 	$(FRONT) npm run build

@@ -83,8 +83,12 @@ cd backend && php bin/phpunit
 cd frontend && npm run test
 ```
 
-CI (`.github/workflows/ci.yml`) runs both suites, plus the frontend's
-lint and type-check/build, on every push and pull request.
+Static checks: `make lint` runs PHPStan (level 9, with the Symfony and
+Doctrine extensions), PHP CS Fixer (Symfony rules), Prettier and oxlint;
+`make fmt` formats everything.
+
+CI (`.github/workflows/ci.yml`) runs all of these plus both test suites
+and the frontend type-check/build on every push and pull request.
 
 ## The domain model
 

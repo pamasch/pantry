@@ -63,6 +63,14 @@ jobs:
       - name: Check container is valid
         run: php bin/console lint:container
 
+      - name: Check formatting
+        run: vendor/bin/php-cs-fixer check --show-progress=none
+
+      - name: Static analysis
+        run: |
+          php bin/console cache:warmup -q
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
       - name: Create test database and run migrations
         run: |
           php bin/console doctrine:database:create --if-not-exists --no-interaction --env=test
@@ -91,6 +99,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Lint
         run: npm run lint
