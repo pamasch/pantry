@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Dto\Request\CreateRecipeRequest;
 use App\Domain\Measurement\Quantity;
 use App\Domain\Recipe\Diet;
 use App\Domain\Recipe\RecipeFilter;
+use App\Dto\Request\CreateRecipeRequest;
 use App\Dto\Request\RankedRecipesQuery;
 use App\Entity\Recipe;
 use App\Presentation\ApiPresenter;

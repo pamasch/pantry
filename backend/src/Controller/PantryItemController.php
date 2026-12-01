@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Dto\Request\ConsumePantryRequest;
-use App\Dto\Request\CreatePantryItemRequest;
 use App\Domain\Measurement\IncompatibleUnitsException;
 use App\Domain\Measurement\Quantity;
 use App\Domain\Pantry\InsufficientStockException;
+use App\Dto\Request\ConsumePantryRequest;
+use App\Dto\Request\CreatePantryItemRequest;
 use App\Entity\PantryItem;
 use App\Presentation\ApiPresenter;
 use App\Repository\IngredientRepository;

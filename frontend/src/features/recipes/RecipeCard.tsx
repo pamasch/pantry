@@ -32,7 +32,12 @@ export function RecipeCard({ ranking, selected, onToggleSelected }: RecipeCardPr
   const state: CardState = ranking.isFullyAvailable ? 'ready' : ranking.overallCoverage > 0 ? 'partial' : 'missing';
 
   return (
-    <Card component="article" variant="outlined" data-state={state} sx={{ borderLeft: 4, borderLeftColor: STATE_COLOR[state] }}>
+    <Card
+      component="article"
+      variant="outlined"
+      data-state={state}
+      sx={{ borderLeft: 4, borderLeftColor: STATE_COLOR[state] }}
+    >
       <CardContent>
         <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
           <FormControlLabel
@@ -66,8 +71,12 @@ export function RecipeCard({ ranking, selected, onToggleSelected }: RecipeCardPr
               }}
             >
               <span>{coverage.ingredient.name}</span>
-              <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums', color: coverage.isSatisfied ? 'text.secondary' : 'inherit' }}>
-                {Number(coverage.available.amount)}/{Number(coverage.required.amount)} {UNIT_LABELS[coverage.required.unit]}
+              <Box
+                component="span"
+                sx={{ fontVariantNumeric: 'tabular-nums', color: coverage.isSatisfied ? 'text.secondary' : 'inherit' }}
+              >
+                {Number(coverage.available.amount)}/{Number(coverage.required.amount)}{' '}
+                {UNIT_LABELS[coverage.required.unit]}
               </Box>
             </Box>
           ))}

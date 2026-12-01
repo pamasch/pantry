@@ -44,13 +44,15 @@ export function RecipesPage() {
   const [rows, setRows] = useState<IngredientRow[]>([emptyRow()]);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const createRecipe = useMutation(async (payload: {
-    title: string;
-    servings: number;
-    cookingMinutes: number | null;
-    diet: Diet;
-    ingredients: { ingredientId: number; amount: string; unit: Unit }[];
-  }) => apiRequest<Recipe>('/recipes', { method: 'POST', body: payload }));
+  const createRecipe = useMutation(
+    async (payload: {
+      title: string;
+      servings: number;
+      cookingMinutes: number | null;
+      diet: Diet;
+      ingredients: { ingredientId: number; amount: string; unit: Unit }[];
+    }) => apiRequest<Recipe>('/recipes', { method: 'POST', body: payload }),
+  );
 
   const generateShoppingList = useMutation(async (recipeIds: number[]) =>
     apiRequest<ShoppingList>('/shopping-lists/generate', { method: 'POST', body: { recipeIds } }),
@@ -192,7 +194,12 @@ export function RecipesPage() {
         </Typography>
 
         <Stack direction="row" useFlexGap spacing={1.5} sx={{ flexWrap: 'wrap', mb: 1.5 }}>
-          <TextField label="Title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Pancakes" />
+          <TextField
+            label="Title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="e.g. Pancakes"
+          />
           <TextField
             label="Servings"
             type="number"
@@ -209,7 +216,13 @@ export function RecipesPage() {
             sx={{ width: 100 }}
             slotProps={{ htmlInput: { min: 1 } }}
           />
-          <TextField select label="Diet" value={diet} onChange={(e) => setDiet(e.target.value as Diet)} sx={{ width: 140 }}>
+          <TextField
+            select
+            label="Diet"
+            value={diet}
+            onChange={(e) => setDiet(e.target.value as Diet)}
+            sx={{ width: 140 }}
+          >
             {DIETS.map((option) => (
               <MenuItem key={option} value={option}>
                 {DIET_LABELS[option]}

@@ -32,8 +32,8 @@ final class PantryConsumer
     /**
      * @param list<array{0: Ingredient, 1: Quantity}> $lines several lines for the same ingredient are added up
      *
-     * @throws InsufficientStockException                          if any ingredient is short; nothing is changed
-     * @throws \App\Domain\Measurement\IncompatibleUnitsException  e.g. grams requested for stock kept in pieces
+     * @throws InsufficientStockException                         if any ingredient is short; nothing is changed
+     * @throws \App\Domain\Measurement\IncompatibleUnitsException e.g. grams requested for stock kept in pieces
      */
     public function consume(array $lines): void
     {

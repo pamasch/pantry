@@ -25,5 +25,14 @@ export interface ExpiryBadgeProps {
  * the element for tests and styling hooks.
  */
 export function ExpiryBadge({ state }: ExpiryBadgeProps) {
-  return <Chip size="small" variant="outlined" color={COLORS[state]} label={LABELS[state]} data-state={state} sx={{ fontWeight: 600 }} />;
+  return (
+    <Chip
+      size="small"
+      variant="outlined"
+      color={COLORS[state]}
+      label={LABELS[state]}
+      data-state={state}
+      sx={{ fontWeight: 600 }}
+    />
+  );
 }

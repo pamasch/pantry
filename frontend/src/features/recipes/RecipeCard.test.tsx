@@ -6,7 +6,15 @@ import { RecipeCard } from './RecipeCard';
 
 function ranking(overrides: Partial<RecipeRanking> = {}): RecipeRanking {
   return {
-    recipe: { id: 1, title: 'Pancakes', servings: 4, cookingMinutes: null, diet: 'omnivore', instructions: null, ingredients: [] },
+    recipe: {
+      id: 1,
+      title: 'Pancakes',
+      servings: 4,
+      cookingMinutes: null,
+      diet: 'omnivore',
+      instructions: null,
+      ingredients: [],
+    },
     score: 1,
     overallCoverage: 1,
     isFullyAvailable: true,

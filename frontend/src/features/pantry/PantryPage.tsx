@@ -40,10 +40,13 @@ export function PantryPage() {
   const [form, setForm] = useState<NewPantryItemForm>(EMPTY_FORM);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const createPantryItem = useMutation(async (payload: { ingredientId: number; amount: string; unit: Unit; bestBeforeDate: string | null }) =>
-    apiRequest<PantryItem>('/pantry-items', { method: 'POST', body: payload }),
+  const createPantryItem = useMutation(
+    async (payload: { ingredientId: number; amount: string; unit: Unit; bestBeforeDate: string | null }) =>
+      apiRequest<PantryItem>('/pantry-items', { method: 'POST', body: payload }),
   );
-  const deletePantryItem = useMutation(async (id: number) => apiRequest<void>(`/pantry-items/${id}`, { method: 'DELETE' }));
+  const deletePantryItem = useMutation(async (id: number) =>
+    apiRequest<void>(`/pantry-items/${id}`, { method: 'DELETE' }),
+  );
 
   const sortedIngredients = useMemo(
     () => [...(ingredients.data?.ingredients ?? [])].sort((a, b) => a.name.localeCompare(b.name)),

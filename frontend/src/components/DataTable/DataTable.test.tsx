@@ -9,9 +9,7 @@ interface Row {
   state: string;
 }
 
-const columns: DataTableColumn<Row>[] = [
-  { key: 'name', header: 'Name', render: (row) => row.name },
-];
+const columns: DataTableColumn<Row>[] = [{ key: 'name', header: 'Name', render: (row) => row.name }];
 
 describe('DataTable', () => {
   it('renders one row per item, in order', () => {
