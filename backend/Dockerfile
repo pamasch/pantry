@@ -5,7 +5,7 @@
 #
 # Alpine base, and the compiler toolchain needed to build the PHP
 # extensions is removed again in the same layer, so it never ships.
-FROM php:8.3-cli-alpine
+FROM php:8.6-cli-alpine
 
 RUN apk add --no-cache icu-libs unzip \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev \
